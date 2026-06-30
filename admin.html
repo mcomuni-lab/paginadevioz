@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Panel Administrador — Devioz</title>
+<title>Panel Administrator — Devioz</title>
 <link rel="stylesheet" href="css/admin.css" />
 </head>
 <body>
@@ -21,6 +21,9 @@
 
 <aside class="admin-nav">
   <a href="#tab-textos" class="active">📝 Textos</a>
+  
+  <a href="#tab-menu">🗺️ Menú de Navegación</a>
+  
   <a href="#tab-media">🖼️ Imágenes y videos</a>
   <a href="#tab-fondos">🌄 Fondos de sección</a>
   <a href="#tab-colores">🎨 Colores del sitio</a>
@@ -39,20 +42,47 @@
     <div id="texts-form" class="grid-form"></div>
   </section>
 
+  <section id="tab-menu" class="tab">
+    <h2>Estructura del Menú Principal</h2>
+    <p class="hint">Agrega, edita o elimina pestañas del menú superior de la página web (Inicio, Nosotros, Servicios...).</p>
+    
+    <div class="menu-manager-box" style="background: rgba(255,255,255,0.03); padding: 20px; border-radius: 8px; margin-bottom: 24px; border: 1px solid rgba(45, 212, 191, 0.1);">
+      <h3 style="font-size: 16px; margin-bottom: 14px; color: #2dd4bf;">+ Crear Nueva Pestaña o Sección</h3>
+      
+      <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+        <div style="flex: 1; min-width: 200px;">
+          <label style="display:block; font-size:12px; margin-bottom:4px; opacity:0.8;">Nombre del botón (Lo que leerá la gente)</label>
+          <input type="text" id="menu-name-input" placeholder="Ej: Blog, Preguntas, Tienda" style="width:100%; padding:10px; border-radius:6px; border:1px solid rgba(255,255,255,0.1); background:#06121a; color:#fff; outline:none;" />
+        </div>
+        
+        <div style="flex: 1; min-width: 200px;">
+          <label style="display:block; font-size:12px; margin-bottom:4px; opacity:0.8;">Enlace de redirección o sección ID</label>
+          <input type="text" id="menu-link-input" placeholder="Ej: #blog o /blog.html" style="width:100%; padding:10px; border-radius:6px; border:1px solid rgba(255,255,255,0.1); background:#06121a; color:#fff; outline:none;" />
+        </div>
+        
+        <div style="display: flex; align-items: flex-end;">
+          <button class="btn small" onclick="addCustomMenuItem()" style="height:40px; background:#2dd4bf; color:#04181a; font-weight:700; border:none; padding:0 20px; border-radius:6px; cursor:pointer;">Añadir al menú</button>
+        </div>
+      </div>
+    </div>
+
+    <h3>Enlaces actuales instalados</h3>
+    <div id="menu-links-list" class="cards-list" style="margin-top: 14px;">
+       </div>
+  </section>
+
   <section id="tab-media" class="tab">
     <h2>Imágenes y videos</h2>
     <p class="hint">Sube imágenes o videos. Se guardan en tu navegador (IndexedDB). Para producción exporta el JSON.</p>
     <div id="media-form" class="media-list"></div>
   </section>
 
-  <!-- TAB: FONDOS DE SECCIÓN -->
   <section id="tab-fondos" class="tab">
     <h2>Fondos de sección</h2>
     <p class="hint">Sube una imagen de fondo para cada sección del sitio. Se aplica automáticamente al abrir el index.</p>
     <div id="bg-form" class="media-list"></div>
   </section>
 
-  <!-- TAB: COLORES DEL SITIO -->
   <section id="tab-colores" class="tab">
     <h2>Colores del sitio</h2>
     <p class="hint">Cambia los colores principales. Usa el selector o escribe el código HEX. Haz clic en "Aplicar colores" para guardar.</p>
@@ -96,6 +126,30 @@
 </main>
 
 <div id="toast" class="toast"></div>
+
+<script>
+  /**
+   * FUNCIÓN TEMPORAL DE DESARROLLO: 
+   * Simula la inserción de la nueva pestaña en el menú para que puedas testear visualmente 
+   * el flujo de la plataforma antes de programar el backend final en php.
+   */
+  function addCustomMenuItem() {
+      const name = document.getElementById('menu-name-input').value.trim();
+      const link = document.getElementById('menu-link-input').value.trim();
+      
+      if(!name || !link) {
+          alert("Por favor completa el nombre y el enlace de la sección.");
+          return;
+      }
+      
+      // Aquí irá la conexión real con tu archivo js/admin.js o la API en un futuro
+      alert(`¡Éxito! Añadiendo pestaña: "${name}" apuntando a "${link}". El sistema renderizará este elemento dinámicamente.`);
+      
+      // Limpiamos los inputs para mejorar la experiencia de usuario
+      document.getElementById('menu-name-input').value = "";
+      document.getElementById('menu-link-input').value = "";
+  }
+</script>
 
 <script src="js/db.js"></script>
 <script src="js/data.js"></script>

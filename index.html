@@ -9,50 +9,81 @@
 </head>
 <body>
 
-<!-- NAVBAR -->
 <header class="navbar">
   <div class="nav-inner">
     <a href="#inicio" class="logo">
-  <!-- LOGO NAVBAR - editable desde Admin > Imágenes y videos -->
-<a href="#inicio" class="logo">
-  <img data-media="logo" alt="Devioz" class="logo-img" />
-</a>
-    <nav>
-      <a href="#inicio" class="nav-link active">INICIO</a>
-      <a href="#servicios" class="nav-link">SERVICIOS</a>
-      <a href="#caracteristicas" class="nav-link">CARACTERÍSTICAS</a>
-      <a href="#portafolio" class="nav-link">PORTAFOLIO</a>
-      <a href="#ventajas" class="nav-link">VENTAJAS</a>
-      <a href="#productos" class="nav-link">PRODUCTOS</a>
-      <a href="#contacto" class="nav-link">CONTÁCTANOS</a>
+      <img data-media="logo" alt="Devioz" class="logo-img" />
+    </a>
+    
+    <nav id="main-nav-container">
     </nav>
-    <a href="admin.html" class="admin-btn">Admin</a>
+    
   </div>
 </header>
 
-<!-- HERO -->
 <section id="inicio" class="hero">
   <div class="hero-grid">
     <div class="hero-text">
-      <p class="eyebrow" data-edit="hero.eyebrow">DEVIOZ - SOLUCIONES TI</p>
+      <p class="eyebrow" data-edit="hero.eyebrow"><a href="login.html" class="secret-admin-link">DEVIOZ</a> - SOLUCIONES TI</p>
       <h1>
-        <span data-edit="hero.title1">Liderando la</span>
-        <span class="accent" data-edit="hero.title2">Transformación</span>
-        <span data-edit="hero.title3">Digital</span>
+        <h1>
+            <span data-edit="hero.title1">Liderando la</span>
+            <span class="accent-carousel" id="carousel-text" data-edit="hero.title2">Transformación</span>
+            <span data-edit="hero.title3">Digital</span>
       </h1>
       <p class="hero-desc" data-edit="hero.desc">Creando el Futuro Digital: Servicios Integrales de Software, IoT, Ciberseguridad, Diseño, Multimedia, Marketing y Más.</p>
       <a class="hashtag-btn" href="#servicios" data-edit="hero.cta">#SOFTWARE</a>
     </div>
     <div class="hero-media">
-      <div class="laptop-frame">
-        <video data-media="hero.video" autoplay muted loop playsinline poster=""></video>
-        <img data-media="hero.image" alt="Hero" />
-      </div>
-    </div>
+  <div class="laptop-frame">
+    <div class="laptop-screen">
+      
+      <video id="video-hero" data-media="hero.video" preload="metadata" loop></video>
+
+      <div class="video-controls-overlay">
+        
+        <button class="main-center-play" id="main-play">
+          <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+        
+        <div class="video-controls-bar">
+          <div class="progress-timeline" id="timeline-container">
+            <div class="progress-filled" id="progress-bar"></div>
+          </div>
+          
+          <div class="controls-row">
+            <div class="left-controls">
+              <span class="time-display" id="current-time">00:00</span>
+              
+              <button class="btn-control skip" id="rewind-btn">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12.5 11.5a4.5 4.5 0 1 1-4.5-4.5V9l-3.5-3.5L8 2v2.5a7 7 0 1 2 7 7h-2.5z"/></svg>
+              </button>
+              
+              <button class="btn-control play-pause" id="play-btn">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              </button>
+              
+              <button class="btn-control skip" id="forward-btn">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M11.5 11.5h2.5a7 7 0 1 2-7-7V2l3.5 3.5L7 9V6.5a4.5 4.5 0 1 1 4.5 4.5z"/></svg>
+              </button>
+            </div>
+            
+            <div class="right-controls">
+              <button class="btn-control mute" id="mute-btn">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+              </button>
+              <span class="time-display" id="total-duration">00:00</span>
+            </div>
+          </div>
+        </div>
+
+      </div> </div> <div class="laptop-base"></div>
+    <div class="laptop-foot"></div>
+  </div> 
+</div>
   </div>
 </section>
 
-<!-- SERVICIOS -->
 <section id="servicios" class="section light">
   <div class="container">
     <h2 class="section-title">
@@ -65,7 +96,6 @@
   </div>
 </section>
 
-<!-- CARACTERÍSTICAS -->
 <section id="caracteristicas" class="section">
   <div class="container">
     <h2 class="section-title" data-edit="carac.title">Características</h2>
@@ -75,7 +105,6 @@
   </div>
 </section>
 
-<!-- PORTAFOLIO -->
 <section id="portafolio" class="section light">
   <div class="container">
     <h2 class="section-title" data-edit="port.title">Portafolio Devioz</h2>
@@ -85,7 +114,6 @@
   </div>
 </section>
 
-<!-- VENTAJAS -->
 <section id="ventajas" class="section">
   <div class="banner-cta">
     <h2 data-edit="vent.banner">Devioz es la solución flexible que necesitas para impulsar tu negocio y maximizar tus resultados.</h2>
@@ -98,7 +126,6 @@
   </div>
 </section>
 
-<!-- PRODUCTOS -->
 <section id="productos" class="section dark">
   <div class="container">
     <p class="eyebrow" data-edit="prod.eyebrow">● SERVICIOS DIGITALES DEVIOZ</p>
@@ -111,19 +138,23 @@
   </div>
 </section>
 
-<!-- CONTACTO / FOOTER -->
 <footer id="contacto" class="footer">
   <div class="container footer-grid">
     <div>
-      <!-- LOGO FOOTER - editable desde Admin > Imágenes y videos -->
-<div class="logo">
-  <img data-media="logo" alt="Devioz" class="logo-img" />
-</div>
+      <div class="logo">
+        <img data-media="logo" alt="Devioz" class="logo-img" />
+      </div>
       <p data-edit="foot.about">Soluciones integrales en Gestión de Proyectos, Desarrollo de Software e IoT. Transformamos tu empresa con tecnología de vanguardia.</p>
     </div>
     <div>
       <h4>NAVEGACIÓN</h4>
-      <ul><li><a href="#inicio">Inicio</a></li><li><a href="#servicios">Servicios</a></li><li><a href="#caracteristicas">Características</a></li><li><a href="#portafolio">Portafolio</a></li><li><a href="#ventajas">Ventajas</a></li></ul>
+      <ul id="footer-nav-container">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#caracteristicas">Características</a></li>
+        <li><a href="#portafolio">Portafolio</a></li>
+        <li><a href="#ventajas">Ventajas</a></li>
+      </ul>
     </div>
     <div>
       <h4>SERVICIOS</h4>
@@ -144,5 +175,6 @@
 <script src="js/db.js"></script>
 <script src="js/data.js"></script>
 <script src="js/site.js"></script>
+
 </body>
 </html>

@@ -1,37 +1,351 @@
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Inter',sans-serif;background:#0f1720;color:#e6edf3;display:grid;grid-template-columns:240px 1fr;grid-template-rows:auto 1fr;min-height:100vh}
-.admin-header{grid-column:1/-1;background:#0a1119;padding:14px 24px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1c2630}
-.admin-header h1{font-size:18px;color:#2dd4bf}
-.admin-nav{background:#0a1119;border-right:1px solid #1c2630;padding:18px 0}
-.admin-nav a{display:block;padding:12px 20px;color:#9fb2b8;font-size:14px;border-left:3px solid transparent}
-.admin-nav a:hover{background:#121c25;color:#fff}
-.admin-nav a.active{color:#2dd4bf;border-color:#2dd4bf;background:#0e1820}
-.admin-main{padding:30px 36px;overflow-y:auto}
-.tab{display:none}
-.tab.active{display:block}
-h2{margin-bottom:8px}
-h3{margin:24px 0 10px;color:#2dd4bf;font-size:14px;letter-spacing:1px;text-transform:uppercase}
-.hint{color:#9fb2b8;margin-bottom:20px;font-size:14px}
-.btn{background:#2dd4bf;color:#04181a;border:0;padding:9px 16px;border-radius:8px;font-weight:600;cursor:pointer;font-size:13px;display:inline-block;margin-left:8px;text-decoration:none}
-.btn.ghost{background:transparent;color:#e6edf3;border:1px solid #2c3a45}
-.btn.danger{background:#ef4444;color:#fff}
-.btn.small{padding:6px 12px;font-size:12px;margin:0 0 12px}
-input,textarea,select{width:100%;background:#0a1119;border:1px solid #1c2630;color:#e6edf3;padding:10px 12px;border-radius:8px;font-family:inherit;font-size:14px}
-input:focus,textarea:focus{outline:none;border-color:#2dd4bf}
-textarea{min-height:80px;resize:vertical}
-label{display:block;font-size:12px;color:#9fb2b8;margin-bottom:6px;text-transform:uppercase;letter-spacing:1px}
-.grid-form{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.field{background:#121c25;padding:14px;border-radius:10px}
-.media-list{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-.media-item{background:#121c25;padding:16px;border-radius:10px}
-.media-item .preview{margin-top:10px;background:#000;border-radius:8px;overflow:hidden;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center}
-.media-item .preview img,.media-item .preview video{width:100%;height:100%;object-fit:cover}
-.media-item .actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-.cards-list{display:grid;gap:12px}
-.card-row{background:#121c25;padding:16px;border-radius:10px;display:grid;grid-template-columns:1fr 1fr 1fr 1fr auto;gap:10px;align-items:end}
-.card-row.wide{grid-template-columns:1fr 1fr auto}
-.card-row .full{grid-column:1/-1}
-.card-row button.del{background:#ef4444;color:#fff;border:0;padding:8px 12px;border-radius:6px;cursor:pointer;height:38px}
-.toast{position:fixed;bottom:20px;right:20px;background:#2dd4bf;color:#04181a;padding:12px 18px;border-radius:8px;font-weight:600;opacity:0;transform:translateY(20px);transition:.3s;pointer-events:none}
-.toast.show{opacity:1;transform:translateY(0)}
-@media(max-width:800px){body{grid-template-columns:1fr}.admin-nav{display:flex;overflow-x:auto;border-right:0;border-bottom:1px solid #1c2630}.admin-nav a{border-left:0;border-bottom:3px solid transparent;white-space:nowrap}.card-row{grid-template-columns:1fr}}
+/* ==========================================================================
+   DEVIOZ CYBER HUD SYSTEM v3.5 - THE MASTERFINISH EDITION
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+:root {
+    --bg-space: #040910;            /* Fondo base oscuro ultra profundo */
+    --bg-panel: rgba(10, 21, 36, 0.55); /* Cristal HUD denso translúcido */
+    --bg-input: rgba(2, 5, 10, 0.85);  /* Fondo de inputs texturizado */
+    
+    /* Luces de Neón */
+    --devioz-cyan: #00f0ff;         
+    --devioz-cyan-glow: rgba(0, 240, 255, 0.4);
+    --devioz-border: rgba(0, 240, 255, 0.25);
+    
+    --text-pure: #ffffff;
+    --text-muted: #566f8a;
+}
+
+/* --- REJILLA Y CONFIGURACIÓN BASE --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+body {
+    background-color: var(--bg-space);
+    /* Rejilla técnica militar simétrica */
+    background-image: 
+        linear-gradient(rgba(0, 240, 255, 0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 240, 255, 0.015) 1px, transparent 1px);
+    background-size: 30px 30px;
+    color: var(--text-pure);
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    grid-template-rows: auto 1fr;
+    min-height: 100vh;
+}
+
+/* ==========================================================================
+   1. CABECERA PRINCIPAL (CONSOLA DE MANDO)
+   ========================================================================== */
+.admin-header {
+    grid-column: 1 / -1;
+    background: #020508;
+    padding: 14px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #0d1927;
+    box-shadow: 0 5px 30px rgba(0, 0, 0, 0.8);
+    z-index: 100;
+}
+
+.admin-header h1 {
+    font-size: 1.1rem;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    color: var(--text-pure);
+}
+
+.admin-header h1::after {
+    content: " // CORE_HUD.v3.5";
+    font-size: 0.72rem;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--devioz-cyan);
+    text-shadow: 0 0 10px var(--devioz-cyan-glow);
+    font-weight: 600;
+}
+
+.admin-header div {
+    display: flex;
+    gap: 12px;
+}
+
+/* ==========================================================================
+   2. MENÚ LATERAL (BARRA ACTIVA CON LUZ VERTICAL DE NEÓN NATIVA)
+   ========================================================================== */
+.admin-nav {
+    background: rgba(2, 5, 8, 0.6);
+    border-right: 1px solid rgba(0, 240, 255, 0.1);
+    padding: 24px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    backdrop-filter: blur(15px);
+}
+
+.admin-nav a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 11px 16px;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.86rem;
+    border-radius: 6px;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid transparent;
+}
+
+.admin-nav a:hover {
+    color: #cbd5e1;
+    background: rgba(255, 255, 255, 0.02);
+}
+
+/* El elemento activo exacto de la imagen de referencia */
+.admin-nav a.active {
+    color: var(--devioz-cyan) !important;
+    background: linear-gradient(90deg, rgba(0, 240, 255, 0.06), transparent) !important;
+    border-color: rgba(0, 240, 255, 0.15) !important;
+    box-shadow: inset 0 0 10px rgba(0, 240, 255, 0.02);
+    text-shadow: 0 0 8px rgba(0, 240, 255, 0.6);
+}
+
+/* Línea vertical de luz de neón izquierda */
+.admin-nav a.active::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 20%;
+    height: 60%;
+    width: 3px;
+    background: var(--devioz-cyan);
+    border-radius: 0 4px 4px 0;
+    box-shadow: 0 0 10px var(--devioz-cyan);
+}
+
+/* ==========================================================================
+   3. PANELES HOLOGRÁFICOS CON SELLO DE ESTADO TÉCNICO
+   ========================================================================== */
+.admin-main {
+    padding: 35px 45px;
+    overflow-y: auto;
+}
+
+.tab { display: none; }
+.tab.active { display: block; }
+
+h2 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: var(--text-pure);
+    margin-bottom: 4px;
+}
+
+.hint {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin-bottom: 24px;
+}
+
+.grid-form, .media-list {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(390px, 1fr)) !important;
+    gap: 24px !important;
+}
+
+/* TARJETAS CON DOBLE LÍNEA DE CRISTAL Y MARCADORES COSMÉTICOS */
+.field, .media-item, .input-card-placeholder {
+    position: relative;
+    background: var(--bg-panel) !important;
+    
+    /* Iluminación perimetral de pantalla */
+    border-top: 1px solid rgba(0, 240, 255, 0.4) !important;
+    border-left: 1px solid var(--devioz-border) !important;
+    border-right: 1px solid var(--devioz-border) !important;
+    border-bottom: 1px solid rgba(0, 240, 255, 0.15) !important;
+    border-radius: 8px !important;
+    padding: 22px !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    
+    box-shadow: 
+        0 20px 45px rgba(0, 0, 0, 0.6), 
+        inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* Micro-indicador de estado técnico en la esquina superior derecha */
+.field::after, .media-item::after {
+    content: "[ AUTO_SAVE ]";
+    position: absolute;
+    top: 22px;
+    right: 22px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6rem;
+    color: rgba(0, 240, 255, 0.25);
+    letter-spacing: 0.5px;
+}
+
+.field:hover::after, .media-item:hover::after {
+    color: rgba(0, 240, 255, 0.6);
+    text-shadow: 0 0 5px var(--devioz-cyan-glow);
+}
+
+.field:hover, .media-item:hover {
+    border-top-color: #00f0ff !important;
+    border-left-color: rgba(0, 240, 255, 0.5) !important;
+    border-right-color: rgba(0, 240, 255, 0.5) !important;
+    box-shadow: 
+        0 20px 50px rgba(0, 0, 0, 0.65), 
+        0 0 25px rgba(0, 240, 255, 0.18) !important;
+    transform: translateY(-1px);
+}
+
+label {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--devioz-cyan);
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    text-shadow: 0 0 8px rgba(0, 240, 255, 0.4);
+    max-width: 75%; /* Evita colisión con el indicador */
+}
+
+/* ==========================================================================
+   4. PANTALLAS DE TEXTO INTEGRADAS (CON RELIEVE DE CRISTAL INTERNO)
+   ========================================================================== */
+input[type="text"], textarea, select {
+    width: 100%;
+    background: var(--bg-input) !important;
+    border: 1px solid #0b1a29 !important;
+    color: #e2e8f0;
+    padding: 12px 14px;
+    border-radius: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    
+    /* Degradado interno sutil para romper el negro plano */
+    background-image: 
+        linear-gradient(rgba(0, 240, 255, 0.004) 50%, transparent 50%),
+        linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0%, rgba(10, 21, 36, 0.2) 100%);
+    background-size: 100% 4px, 100% 100%;
+    
+    box-shadow: 
+        inset 0 3px 12px rgba(0, 0, 0, 0.95),
+        0 1px 0 rgba(255, 255, 255, 0.02) !important;
+    transition: all 0.2s ease;
+}
+
+input:focus, textarea:focus, select:focus {
+    outline: none !important;
+    border-color: rgba(0, 240, 255, 0.7) !important;
+    box-shadow: 
+        inset 0 3px 12px rgba(0, 0, 0, 0.98), 
+        0 0 15px rgba(0, 240, 255, 0.3) !important;
+    background-color: #030812 !important;
+    color: #ffffff;
+}
+
+textarea {
+    min-height: 85px;
+    resize: vertical;
+}
+
+/* ==========================================================================
+   5. BOTONES DE COMANDO (BRILLO FLUIDO INTERACTIVO)
+   ========================================================================== */
+.btn {
+    background: linear-gradient(135deg, #00f0ff, #0088ff) !important;
+    color: #010408 !important;
+    border: 1px solid rgba(0, 240, 255, 0.3) !important;
+    padding: 9px 18px;
+    border-radius: 5px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    text-decoration: none;
+    box-shadow: 0 4px 15px rgba(0, 240, 255, 0.35);
+    transition: all 0.2s ease;
+}
+
+.btn:hover {
+    filter: brightness(1.15);
+    box-shadow: 0 0 22px rgba(0, 240, 255, 0.6) !important;
+}
+
+/* Botones Secundarios Superiores (Look Cristal Esmerilado) */
+.btn.ghost {
+    background: rgba(13, 26, 43, 0.6) !important;
+    color: #cbd5e1 !important;
+    border: 1px solid rgba(0, 240, 255, 0.15) !important;
+    backdrop-filter: blur(5px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03) !important;
+}
+.btn.ghost:hover {
+    background: rgba(18, 37, 61, 0.8) !important;
+    border-color: rgba(0, 240, 255, 0.4) !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 12px rgba(0, 240, 255, 0.15) !important;
+}
+
+.btn.danger, button.del {
+    background: rgba(244, 63, 94, 0.06) !important;
+    color: #f43f5e !important;
+    border: 1px solid rgba(244, 63, 94, 0.3) !important;
+    box-shadow: none !important;
+}
+.btn.danger:hover, button.del:hover {
+    background: #f43f5e !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 18px rgba(244, 63, 94, 0.5) !important;
+}
+
+/* PREVIEWS DE IMAGENES Y VIDEOS */
+.media-item .preview {
+    margin-top: 4px !important;
+    background: #000000 !important;
+    border-radius: 6px !important;
+    border: 1px solid #0b1a29 !important;
+    overflow: hidden !important;
+    width: 100% !important;
+    height: 180px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-shadow: inset 0 4px 25px rgba(0,0,0,0.9) !important;
+}
+.media-item .preview img, .media-item .preview video {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+}
+
+/* FILAS DE LISTAS EXTRA */
+.cards-list { display: grid; gap: 10px; }
+.card-row {
+    background: var(--bg-panel);
+    border: 1px solid #0d1927;
+    padding: 12px;
+    border-radius: 6px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr) auto;
+    gap: 12px;
+    align-items: end;
+}

@@ -245,6 +245,7 @@
   function renderList(name){
     const s = schemas[name];
     const list = document.getElementById(s.title);
+    if(!list) return; // Validación por si algún contenedor no existe en el HTML
     list.innerHTML = data[name].map((item, idx)=>{
       const inputs = s.fields.map(f=>`
         <div class="${f.full?"full":""}">
@@ -277,6 +278,99 @@
     });
   });
 
+  // ── [AGREGADO DE FORMA SEGURA]: GESTIÓN DE ENLACES DE MENÚ DINÁMICO ────────
+  /**
+   * Genera los "cuadritos nice" del menú actual cargado en la variable central 'data'
+   */
+  function renderMenuLinks() {
+    const listContainer = document.getElementById('menu-links-list');
+    if (!listContainer) return;
+
+    // Si 'menuLinks' no existe aún en tu estructura STORE, la inicializamos vacía de forma segura
+    if (!data.menuLinks) {
+      data.menuLinks = [
+        { name: "Inicio", link: "#inicio" },
+        { name: "Servicios", link: "#services" },
+        { name: "Características", link: "#features" },
+        { name: "Portafolio", link: "#portfolio" },
+        { name: "Ventajas", link: "#advantages" },
+        { name: "Productos", link: "#products" },
+        { name: "Contáctanos", link: "#contact" }
+      ];
+      STORE.save(data);
+    }
+
+    // Renderizamos los elementos en formato de tarjetas compactas estéticas
+    listContainer.innerHTML = data.menuLinks.map((item, idx) => {
+      return `
+        <div class="card-row" style="display:flex; align-items:center; justify-content:between; background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.05); padding:12px; border-radius:8px; margin-bottom:8px; gap:16px;">
+          <div style="flex:1;">
+            <label style="font-size:11px; color:#7a9bab; display:block; margin-bottom:2px;">Nombre de pestaña</label>
+            <input type="text" value="${escapeHtml(item.name || '')}" data-menu-idx="${idx}" data-field="name" style="width:100%; padding:6px 10px; background:#0b1b22; border:1px solid #1e3a4a; color:#fff; border-radius:6px;" />
+          </div>
+          <div style="flex:1;">
+            <label style="font-size:11px; color:#7a9bab; display:block; margin-bottom:2px;">Enlace de sección / ID</label>
+            <input type="text" value="${escapeHtml(item.link || '')}" data-menu-idx="${idx}" data-field="link" style="width:100%; padding:6px 10px; background:#0b1b22; border:1px solid #1e3a4a; color:#2dd4bf; border-radius:6px;" />
+          </div>
+          <button class="del" data-del-menu="${idx}" style="background:#ef4444; color:#fff; border:none; padding:8px 12px; border-radius:6px; cursor:pointer; align-self:flex-end; height:34px;">🗑</button>
+        </div>
+      `;
+    }).join("");
+
+    // Evento para guardar cambios automáticos al editar los campos de texto
+    listContainer.querySelectorAll("input").forEach(inp => {
+      inp.addEventListener("change", () => {
+        const idx = +inp.dataset.menuIdx;
+        const field = inp.dataset.field;
+        data.menuLinks[idx][field] = inp.value;
+        save();
+      });
+    });
+
+    // Evento para eliminar un enlace del menú
+    listContainer.querySelectorAll("[data-del-menu]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (!confirm("¿Deseas eliminar este apartado de la navegación?")) return;
+        const idx = +btn.dataset.delMenu;
+        data.menuLinks.splice(idx, 1);
+        save();
+        renderMenuLinks();
+      });
+    });
+  }
+
+  // Exponer la función global para que sea llamada por el botón "Añadir al menú" de tu html
+  window.addCustomMenuItem = function() {
+    const nameInput = document.getElementById('menu-name-input');
+    const linkInput = document.getElementById('menu-link-input');
+    
+    if(!nameInput || !linkInput) return;
+
+    const name = nameInput.value.trim();
+    let link = linkInput.value.trim();
+
+    if (!name || !link) {
+      alert("Por favor introduce un nombre y un enlace válido.");
+      return;
+    }
+
+    // Asegurar que use nomenclatura de anclaje si no es un link absoluto
+    if(!link.startsWith('#') && !link.startsWith('http') && !link.startsWith('/')) {
+      link = '#' + link;
+    }
+
+    if (!data.menuLinks) data.menuLinks = [];
+    
+    data.menuLinks.push({ name: name, link: link });
+    save();
+    
+    nameInput.value = '';
+    linkInput.value = '';
+    
+    renderMenuLinks();
+  };
+  // ──────────────────────────────────────────────────────────────────────────
+
   // ---------- Header actions
   document.getElementById("btn-export").addEventListener("click", ()=>{
     const blob = new Blob([JSON.stringify(data,null,2)], {type:"application/json"});
@@ -307,6 +401,7 @@
     renderMedia();
     renderBgs();
     renderColors();
+    renderMenuLinks(); // <--- Llamado integrado de forma limpia
     if (data.colors) applyColors(data.colors);
     Object.keys(schemas).forEach(renderList);
   }

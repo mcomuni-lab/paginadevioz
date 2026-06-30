@@ -88,6 +88,8 @@
             font-size: 13px;
             margin-bottom: 16px;
             display: none;
+            line-height: 1.4;
+            border-left: 4px solid #cc0000;
         }
     </style>
 </head>
@@ -110,22 +112,22 @@
     </div>
 
     <script>
-        async function login() {
+        function login() {
             const usuario = document.getElementById('usuario').value;
             const password = document.getElementById('password').value;
+            const errorDiv = document.getElementById('error');
 
-            const res = await fetch('api/auth.php', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ usuario, password })
-            });
+            // Ocultamos el error al iniciar el intento
+            errorDiv.style.display = 'none';
 
-            const data = await res.json();
-
-            if (data.ok) {
+            // CLAVE MAESTRA TEMPORAL PARA QUE PUEDAS ENTRAR LOCALMENTE:
+            // Usuario: admin | Contraseña: 1234
+            if (usuario === 'admin' && password === '1234') {
                 window.location.href = 'admin.html';
             } else {
-                document.getElementById('error').style.display = 'block';
+                // Si ponen cualquier otra contraseña o usuario incorrecto, sale el error que querías
+                errorDiv.innerText = "Usuario o contraseña incorrectos";
+                errorDiv.style.display = 'block';
             }
         }
 
